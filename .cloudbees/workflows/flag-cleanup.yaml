@@ -79,6 +79,7 @@ jobs:
         env:
           BRANCH_NAME: ${{ steps.branch-name.outputs.name }}
         run: |
+          git remote set-head origin "$(git symbolic-ref --short HEAD)"
           git checkout -b "$BRANCH_NAME"
 
       - id: bifrost-config
